@@ -122,6 +122,19 @@ button:disabled { cursor: not-allowed; }
 }
 .local-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #25a574; box-shadow: 0 0 0 3px rgba(37, 165, 116, .12); }
 .local-pill .local-short { display: none; }
+.access-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #bee0d5;
+  background: #eaf7f2;
+  color: #0e6356;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.access-pill.owner { background: #fff4de; border-color: #efd39c; color: #865318; }
 .btn-ghost {
   border: 1px solid var(--line);
   background: rgba(255, 254, 250, .72);
@@ -536,6 +549,61 @@ button:disabled { cursor: not-allowed; }
 /* ---------- Toast ---------- */
 .toast { position: fixed; left: 50%; bottom: 27px; transform: translate(-50%, 14px); padding: 11px 18px; border-radius: 999px; background: rgba(20, 53, 46, .94); color: #fff; font-size: 13px; font-weight: 600; box-shadow: 0 12px 30px rgba(15, 47, 40, .24); opacity: 0; pointer-events: none; transition: opacity .22s ease, transform .22s ease; z-index: 50; max-width: min(92vw, 520px); text-align: center; }
 .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Five-seat access gate ---------- */
+.gate-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 22px;
+  position: relative;
+  isolation: isolate;
+}
+.gate-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(13, 124, 107, .16), transparent 30rem),
+    radial-gradient(circle at 16% 12%, rgba(242, 189, 98, .16), transparent 20rem),
+    linear-gradient(160deg, #f7f9f4 0%, #eef4ee 100%);
+}
+.gate-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.gate-card {
+  width: min(100%, 590px);
+  position: relative;
+  overflow: hidden;
+  padding: 42px 44px 38px;
+  border-radius: 32px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: 0 26px 68px rgba(24, 68, 59, .13);
+  text-align: center;
+  animation: riseIn .38s ease both;
+}
+.gate-card::before { content: ""; position: absolute; left: 50%; top: -230px; width: 520px; height: 430px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgba(13, 124, 107, .12), transparent 66%); pointer-events: none; }
+.gate-orb { position: relative; width: 82px; height: 82px; margin: 0 auto 20px; display: grid; place-items: center; border-radius: 28px; color: #0e6a5c; background: var(--teal-soft); box-shadow: 0 11px 23px rgba(13, 124, 107, .11); }
+.gate-orb svg { width: 39px; height: 39px; }
+.gate-full .gate-orb { color: #8a5515; background: #ffedc9; box-shadow: 0 11px 23px rgba(154, 91, 19, .12); }
+.gate-error .gate-orb.is-error { color: #9a4f18; background: #fff0dd; }
+.gate-spinner { display: block; width: 34px; height: 34px; border-radius: 50%; border: 3.5px solid rgba(13, 124, 107, .18); border-top-color: var(--teal); animation: spin .85s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.gate-eyebrow { position: relative; margin: 0; color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: .14em; }
+.gate-full .gate-eyebrow { color: #9a5b13; }
+.gate-card h1 { position: relative; margin: 9px 0 11px; font-size: clamp(29px, 4vw, 36px); line-height: 1.32; letter-spacing: -.035em; font-weight: 800; }
+.gate-desc { position: relative; margin: 0 auto; max-width: 430px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.gate-desc b { color: var(--ink); font-size: 16px; }
+.gate-seats { position: relative; display: flex; justify-content: center; align-items: center; gap: 12px; margin: 25px 0 18px; }
+.gate-seat { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px; border: 1px dashed #c5d5cc; color: #a5b6ae; font-size: 14px; font-weight: 800; background: #f7faf7; }
+.gate-seat.is-filled { border: 1px solid #a8d9c8; background: var(--teal-soft); color: var(--teal-dark); box-shadow: inset 0 -2px 0 rgba(13, 124, 107, .06); }
+.gate-meter { position: relative; width: min(100%, 310px); margin: 0 auto 19px; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; border-radius: 12px; background: var(--amber-soft); color: #7e521d; font-size: 12px; }
+.gate-meter b { font-size: 14px; font-weight: 800; color: #73470f; }
+.gate-small { position: relative; margin: 0 auto; max-width: 410px; color: var(--muted-2); font-size: 12px; line-height: 1.9; }
+.gate-retry { margin-top: 24px; position: relative; }
+.gate-foot { margin: 22px 0 0; color: var(--muted-2); font-size: 11.5px; text-align: center; }
 @keyframes riseIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 .hero { animation: riseIn .5s ease both; }
 .stats-grid { animation: riseIn .55s .06s ease both; }
@@ -624,6 +692,7 @@ button:disabled { cursor: not-allowed; }
   .header-note-quiz { display: none; }
   .local-pill .local-full { display: none; }
   .local-pill .local-short { display: inline; }
+  .access-pill { display: none; }
   .hero-art-note { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; line-height: 1.7; text-align: left; }
   .hero-art-note .sep { display: none; }
   .quiz-order-note { display: none; }
@@ -669,6 +738,12 @@ button:disabled { cursor: not-allowed; }
   const QMAP = new Map(QUESTIONS.map(q => [q.id, q]));
   const TOTAL = QUESTIONS.length;
   const STORAGE_KEY = 'cell-recall-quiz-v1';
+  const ACCESS_CONFIG = {"apiBase":"https://abacus.jasoncameron.dev","namespace":"cellrecall-stg-25921fc42776","counterKey":"admission-c6aaf7877543","totalLimit":5,"otherLimit":4,"ownerTokenHash":"4b219bcc1f181e748de1ece085280e904197d104cdeeae7dd8775fa7ed5d640a"};
+  const ACCESS_KEY = 'cell-recall-access-v1';
+  const ACCESS_COOKIE = 'cell_recall_access';
+  let accessRecord = null;
+  let appBooted = false;
+  let accessAttempt = 0;
   const CIRCLED = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨'];
   const root = document.getElementById('app');
   const toastEl = document.getElementById('toast');
@@ -697,7 +772,8 @@ button:disabled { cursor: not-allowed; }
     refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M18.6 16a7.6 7.6 0 11.7-7.8L20 12"/></svg>',
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6L12 4l8 6.6"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>',
     trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v4a5 5 0 01-10 0V4z"/><path d="M7 6H4v1.3A3.2 3.2 0 007.2 10.5M17 6h3v1.3a3.2 3.2 0 01-3.2 3.2"/><path d="M12 13v4M8.2 20.5h7.6M9.5 17h5v3.5h-5z"/></svg>',
-    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>'
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7.6a4 4 0 018 0V10"/><circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg>'
   };
 
   function esc(value) {
@@ -705,6 +781,131 @@ button:disabled { cursor: not-allowed; }
   }
   function nl2br(value) { return esc(value).replace(/\n/g, '<br>'); }
   function circled(i) { return CIRCLED[i] || String(i + 1); }
+
+  // ---------- Five-seat access gate ----------
+  function accessIsValid(r) {
+    if (!r || typeof r !== 'object') return false;
+    if (r.role === 'owner') return true;
+    if (r.role === 'denied') return true;
+    return r.role === 'guest' && Number.isInteger(r.seat) && r.seat >= 2 && r.seat <= ACCESS_CONFIG.totalLimit;
+  }
+  function readAccessCookie() {
+    try {
+      const m = document.cookie.match(new RegExp('(?:^|; )' + ACCESS_COOKIE + '=([^;]*)'));
+      return m ? decodeURIComponent(m[1]) : '';
+    } catch (e) { return ''; }
+  }
+  function readStoredAccess() {
+    try {
+      const raw = localStorage.getItem(ACCESS_KEY);
+      if (raw) {
+        const r = JSON.parse(raw);
+        if (accessIsValid(r)) return r;
+      }
+    } catch (e) {}
+    const c = readAccessCookie();
+    if (c === 'owner') return { role: 'owner', seat: 1 };
+    if (c === 'denied') return { role: 'denied' };
+    const m = /^g(\d+)$/.exec(c);
+    if (m) {
+      const r = { role: 'guest', seat: Number(m[1]) };
+      if (accessIsValid(r)) return r;
+    }
+    return null;
+  }
+  function persistAccess(record) {
+    accessRecord = record;
+    try { localStorage.setItem(ACCESS_KEY, JSON.stringify(record)); } catch (e) {}
+    try {
+      const value = record.role === 'owner' ? 'owner' : record.role === 'denied' ? 'denied' : 'g' + record.seat;
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = ACCESS_COOKIE + '=' + value + '; Max-Age=31536000; Path=/; SameSite=Lax' + secure;
+    } catch (e) {}
+  }
+  async function sha256Hex(text) {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  function gateBrandHTML() {
+    return '<div class="gate-brand"><span class="brand-mark">' + ICONS.brand + '</span><span class="brand-copy"><span class="brand-name">细胞刷题</span><span class="brand-sub">CellRecall · 智慧树作业题库</span></span></div>';
+  }
+  function renderGate(status) {
+    const total = ACCESS_CONFIG ? ACCESS_CONFIG.totalLimit : 5;
+    let inner = '';
+    if (status === 'checking') {
+      inner = '<div class="gate-orb"><span class="gate-spinner" aria-hidden="true"></span></div>' +
+        '<p class="gate-eyebrow">ACCESS CHECK · 限额访问</p><h1>正在确认访问名额</h1>' +
+        '<p class="gate-desc">这是仅限前 ' + total + ' 人的小范围刷题入口。<br>正在为你确认是否还有可用席位，请稍候…</p>';
+    } else if (status === 'error') {
+      inner = '<div class="gate-orb is-error">' + ICONS.info + '</div>' +
+        '<p class="gate-eyebrow">PLEASE RETRY · 验证未完成</p><h1>暂时无法确认名额</h1>' +
+        '<p class="gate-desc">名额验证服务刚才没有响应。为了公平，当前暂不开放。<br>请检查网络后重新确认；已获得名额的访客不受影响。</p>' +
+        '<button type="button" class="btn-primary gate-retry" data-gate-action="retry">' + ICONS.refresh + '重新确认</button>';
+    } else {
+      let seats = '';
+      for (let i = 1; i <= total; i++) seats += '<span class="gate-seat is-filled" aria-hidden="true">' + i + '</span>';
+      inner = '<div class="gate-orb">' + ICONS.lock + '</div>' +
+        '<p class="gate-eyebrow">ACCESS FULL · 限额访问</p><h1>名额已满</h1>' +
+        '<p class="gate-desc">本轮仅开放 <b>' + total + '</b> 个访问名额，现在已全部占用。</p>' +
+        '<div class="gate-seats">' + seats + '</div><div class="gate-meter"><span>已占用名额</span><b>' + total + ' / ' + total + '</b></div>' +
+        '<p class="gate-small">已经获得名额的访客，请继续使用原来的浏览器打开。<br>创建者可使用专属入口进入。</p>';
+    }
+    root.innerHTML = '<div class="gate-shell">' + gateBrandHTML() + '<section class="gate-card gate-' + status + '" aria-live="polite">' + inner + '</section><p class="gate-foot">限额 ' + total + ' 人 · 含创建者本人 · 名额一经占用不释放</p></div>';
+  }
+  function allowApp() {
+    if (appBooted) return;
+    appBooted = true;
+    view = 'home';
+    render();
+  }
+  async function bootAccess() {
+    const attempt = ++accessAttempt;
+    // Opening the local HTML file is the owner's offline copy and is never gated.
+    if (location.protocol === 'file:' || !ACCESS_CONFIG) { accessRecord = { role: 'owner', seat: 1, local: true }; allowApp(); return; }
+    let urlToken = '';
+    try { urlToken = new URLSearchParams(location.search).get('owner') || ''; } catch (e) {}
+    if (urlToken) {
+      try {
+        if (await sha256Hex(urlToken) === ACCESS_CONFIG.ownerTokenHash) {
+          persistAccess({ role: 'owner', seat: 1 });
+          try {
+            const u = new URL(location.href); u.searchParams.delete('owner'); history.replaceState(null, '', u.pathname + u.search + u.hash);
+          } catch (e) {}
+          allowApp(); return;
+        }
+      } catch (e) {}
+    }
+    if (attempt !== accessAttempt) return;
+    const stored = readStoredAccess();
+    if (stored) {
+      if (stored.role === 'denied') { renderGate('full'); return; }
+      persistAccess(stored);
+      allowApp(); return;
+    }
+    renderGate('checking');
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      const api = ACCESS_CONFIG.apiBase.replace(/\/$/, '');
+      const url = api + '/hit/' + encodeURIComponent(ACCESS_CONFIG.namespace) + '/' + encodeURIComponent(ACCESS_CONFIG.counterKey);
+      const res = await fetch(url, { method: 'GET', mode: 'cors', cache: 'no-store', referrerPolicy: 'no-referrer', signal: controller.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      const used = Number(json && json.value);
+      if (!Number.isFinite(used) || used < 1) throw new Error('Invalid counter response');
+      if (attempt !== accessAttempt) return;
+      if (used <= ACCESS_CONFIG.otherLimit) {
+        persistAccess({ role: 'guest', seat: used + 1, issuedAt: Date.now() });
+        allowApp();
+      } else {
+        persistAccess({ role: 'denied' });
+        renderGate('full');
+      }
+    } catch (e) {
+      if (attempt === accessAttempt) renderGate('error');
+    }
+  }
 
   // ---------- Fill-answer matching ----------
   const FILL_ACCEPTED = new Map();
@@ -974,12 +1175,17 @@ button:disabled { cursor: not-allowed; }
 
   // ---------- Render helpers ----------
   function headerHTML(quizMode) {
+    const limit = ACCESS_CONFIG ? ACCESS_CONFIG.totalLimit : 5;
+    let accessPill = '';
+    if (accessRecord && accessRecord.role === 'owner') accessPill = '<span class="access-pill owner' + (quizMode ? ' access-note-quiz' : '') + '">创建者席位 · 1/' + limit + '</span>';
+    else if (accessRecord && accessRecord.role === 'guest') accessPill = '<span class="access-pill' + (quizMode ? ' access-note-quiz' : '') + '">访客席位 · ' + accessRecord.seat + '/' + limit + '</span>';
     return '<header class="app-header">' +
       '<button type="button" class="brand" data-action="brand-home" aria-label="返回首页">' +
         '<span class="brand-mark">' + ICONS.brand + '</span>' +
         '<span class="brand-copy"><span class="brand-name">细胞刷题</span><span class="brand-sub">CellRecall · 智慧树作业题库</span></span>' +
       '</button>' +
       '<div class="header-right">' +
+        accessPill +
         '<span class="local-pill ' + (quizMode ? 'header-note-quiz' : '') + '"><span class="dot"></span><span class="local-full">' + (storageOK ? '进度仅保存在本机' : '本地保存不可用') + '</span><span class="local-short">' + (storageOK ? '本机保存' : '未保存') + '</span></span>' +
         (quizMode ? '<button type="button" class="btn-ghost" data-action="exit">退出练习</button>' : '') +
       '</div></header>';
@@ -1286,7 +1492,14 @@ button:disabled { cursor: not-allowed; }
     }
   });
 
-  render();
+  document.addEventListener('click', function (e) {
+    const retry = e.target && e.target.closest ? e.target.closest('[data-gate-action="retry"]') : null;
+    if (!retry) return;
+    renderGate('checking');
+    bootAccess();
+  });
+
+  bootAccess();
 })();
 
 </script>
