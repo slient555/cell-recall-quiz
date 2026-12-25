@@ -738,7 +738,7 @@ button:disabled { cursor: not-allowed; }
   const QMAP = new Map(QUESTIONS.map(q => [q.id, q]));
   const TOTAL = QUESTIONS.length;
   const STORAGE_KEY = 'cell-recall-quiz-v1';
-  const ACCESS_CONFIG = {"apiBase":"https://abacus.jasoncameron.dev","namespace":"cellrecall-prod-7b8084c156c9","counterKey":"admission-aa5534494a07","totalLimit":5,"otherLimit":4,"ownerTokenHash":"4b219bcc1f181e748de1ece085280e904197d104cdeeae7dd8775fa7ed5d640a"};
+  const ACCESS_CONFIG = null;
   const ACCESS_KEY = 'cell-recall-access-v1';
   const ACCESS_COOKIE = 'cell_recall_access';
   let accessRecord = null;
@@ -860,8 +860,8 @@ button:disabled { cursor: not-allowed; }
   }
   async function bootAccess() {
     const attempt = ++accessAttempt;
-    // Opening the local HTML file is the owner's offline copy and is never gated.
-    if (location.protocol === 'file:' || !ACCESS_CONFIG) { accessRecord = { role: 'owner', seat: 1, local: true }; allowApp(); return; }
+    // Open mode (no access config), or the local HTML copy, is available to everyone without limit.
+    if (location.protocol === 'file:' || !ACCESS_CONFIG) { accessRecord = null; allowApp(); return; }
     let urlToken = '';
     try { urlToken = new URLSearchParams(location.search).get('owner') || ''; } catch (e) {}
     if (urlToken) {
