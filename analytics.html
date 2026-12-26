@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>访问统计 · 细胞刷题</title>
+<style>
+:root{--ink:#173c35;--muted:#657a73;--line:#dbe6df;--paper:#fffefa;--teal:#0d7c6b;--navy:#113e37;--amber:#f2bd62;--font:"Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:var(--font);color:var(--ink);font-size:15px;line-height:1.6;background:radial-gradient(circle at 8% 6%,rgba(242,189,98,.18),transparent 24rem),radial-gradient(circle at 94% 18%,rgba(13,124,107,.13),transparent 28rem),linear-gradient(180deg,#f6f8f3,#eef3ec)}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid rgba(242,189,98,.9);outline-offset:3px}
+.topbar{max-width:1040px;margin:0 auto;padding:25px 24px 14px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#0f665a,#14917d);box-shadow:0 8px 18px rgba(13,124,107,.24)}.mark svg{width:29px;height:29px}.brand-name{display:block;font-size:18px;font-weight:800;line-height:1.15;letter-spacing:-.02em}.brand-sub{display:block;margin-top:4px;color:var(--muted);font-size:10.5px;letter-spacing:.14em;font-weight:700}
+.private-pill{font-size:12px;font-weight:700;color:#865318;background:#fff4de;border:1px solid #efd39c;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.shell{max-width:940px;margin:0 auto;padding:20px 24px 52px}.hero{padding:32px 34px;border-radius:29px;color:#fff;background:radial-gradient(circle at 85% 30%,rgba(83,205,179,.25),transparent 19rem),linear-gradient(120deg,#113e37,#0c675c);box-shadow:0 22px 54px rgba(15,72,65,.19);position:relative;overflow:hidden}.hero::after{content:"";position:absolute;right:-85px;top:-100px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 38px rgba(255,255,255,.035)}.eyebrow{margin:0;color:#bde9df;font-size:11px;font-weight:800;letter-spacing:.15em}.hero h1{margin:9px 0 8px;font-size:clamp(27px,4vw,37px);line-height:1.3;letter-spacing:-.035em}.hero p{margin:0;color:rgba(235,250,245,.78);font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:17px 0 0}.stat{background:rgba(255,254,250,.92);border:1px solid var(--line);border-radius:20px;padding:19px 21px;box-shadow:0 8px 24px rgba(29,68,60,.04)}.stat-label{display:block;color:var(--muted);font-size:12px;font-weight:600}.stat-value{display:block;margin-top:3px;font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1.28;color:var(--teal)}.stat-value small{font-size:13px;font-weight:600;margin-left:3px;letter-spacing:0;color:var(--muted)}.stat:nth-child(2) .stat-value{color:#a26616}.stat:nth-child(3) .stat-value{color:#264d82}.stat-note{display:block;color:#91a29b;font-size:11.5px;margin-top:1px}
+.panel{margin-top:17px;background:var(--paper);border:1px solid var(--line);border-radius:25px;padding:26px 28px 24px;box-shadow:0 16px 44px rgba(29,68,60,.07)}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:19px}.panel h2{margin:0;font-size:20px;letter-spacing:-.02em;font-weight:800}.panel-sub{margin:4px 0 0;color:var(--muted);font-size:12.5px}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:11px;padding:8px 14px;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.btn:hover{border-color:#9cbab1;background:#f8fcfa}.btn svg{width:15px;height:15px}.updated{margin-left:auto;color:#96a69f;font-size:11.5px;white-space:nowrap}.day-row{display:grid;grid-template-columns:152px 1fr 76px;gap:16px;align-items:center;padding:13px 0;border-top:1px solid #edf2ee}.day-date b{display:block;font-size:13.5px;font-weight:700}.day-date span{display:block;color:#92a29c;font-size:11px;margin-top:1px}.bar-track{height:13px;border-radius:999px;background:#eef3ef;overflow:hidden}.bar-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#0d7c6b,#33ad95);min-width:0;transition:width .45s ease}.day-row.is-zero .bar-fill{background:#dce8e1}.day-count{text-align:right;font-variant-numeric:tabular-nums}.day-count b{font-size:18px;font-weight:800;color:var(--ink)}.day-count span{font-size:11px;color:var(--muted);margin-left:3px}.empty{padding:29px 16px 22px;text-align:center;color:var(--muted);font-size:13.5px}.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}.loading{padding:30px;text-align:center;color:var(--muted)}.spinner{display:inline-block;width:24px;height:24px;border-radius:50%;border:3px solid #d6ebe4;border-top-color:var(--teal);animation:spin .9s linear infinite;vertical-align:middle;margin-right:8px}@keyframes spin{to{transform:rotate(360deg)}}
+.error{margin-top:12px;padding:11px 14px;border-radius:12px;background:#fdeeee;border:1px solid #efb9b9;color:#943333;font-size:12.5px;display:none}.error.is-show{display:block}.foot{margin-top:25px;padding:20px 4px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.9}.foot b{color:var(--ink);font-weight:700}.foot-row{display:flex;gap:8px;align-items:flex-start}.foot-row svg{width:16px;height:16px;flex:0 0 auto;margin-top:3px;color:#8c9e97}.foot code{font-family:Consolas,monospace;font-size:11px;background:#edf3ef;border-radius:5px;padding:1px 5px;color:#46645a}
+.denied{max-width:550px;margin:11vh auto 0;background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:0 20px 60px rgba(24,68,59,.1);padding:42px 34px;text-align:center}.denied .orb{width:76px;height:76px;margin:0 auto 18px;display:grid;place-items:center;border-radius:25px;background:#ffedc9;color:#8a5515}.denied .orb svg{width:36px;height:36px}.denied h1{font-size:27px;margin:0 0 9px;letter-spacing:-.03em}.denied p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.9}
+@media(max-width:650px){.topbar,.shell{padding-left:15px;padding-right:15px}.hero{padding:25px 22px;border-radius:24px}.stats{grid-template-columns:1fr;gap:8px}.stat{padding:13px 17px}.stat-value{font-size:29px}.panel{padding:21px 17px 19px}.panel-head{flex-wrap:wrap}.updated{margin-left:0;width:100%;order:4}.day-row{grid-template-columns:113px 1fr 57px;gap:10px}.day-date b{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="analytics-config" type="application/json">{"apiBase":"https://abacus.jasoncameron.dev","namespace":"cellrecall-analytics-39479c07b6c404","totalKey":"opens-total","dailyPrefix":"opens-","startDate":"2026-12-26","adminTokenHash":"267ea2c3859bed4eff912712da838828d1dede5af9f9efd6b2720d3fd0467d38"}</script>
+<script>
+(function(){
+  'use strict';
+  const A = JSON.parse(document.getElementById('analytics-config').textContent);
+  const app = document.getElementById('app');
+  const BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5v-16z"/><path d="M4 19a2 2 0 012-2h14"/><path d="M8 7h8M8 11h5"/></svg>';
+  const REFRESH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M18.6 16a7.6 7.6 0 11.7-7.8L20 12"/></svg>';
+  const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7.6a4 4 0 018 0V10"/><circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg>';
+  const INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg>';
+  const brand = '<div class="brand"><span class="mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="11.3" stroke="currentColor" stroke-width="1.9"/><circle cx="16" cy="16" r="4.6" fill="currentColor"/><circle cx="22.8" cy="10.2" r="1.7" fill="currentColor"/><circle cx="10.3" cy="20.8" r="1.4" fill="currentColor"/></svg></span><span><span class="brand-name">细胞刷题</span><span class="brand-sub">CELLRECALL · 访问统计</span></span></div>';
+
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  async function sha256Hex(text){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');}
+  function showDenied(){
+    app.innerHTML='<div class="topbar">'+brand+'<span class="private-pill">仅创建者可见</span></div><div class="denied"><div class="orb">'+LOCK+'</div><h1>这是私密的统计页</h1><p>访问统计只对创建者开放。<br>请使用创建者自己的专属链接打开。</p></div>';
+  }
+  function chinaDate(d){
+    const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d||new Date());
+    const get=function(t){const p=parts.find(function(x){return x.type===t;});return p?p.value:'';};
+    return get('year')+'-'+get('month')+'-'+get('day');
+  }
+  function addDay(dateStr,n){const p=dateStr.split('-').map(Number);const d=new Date(Date.UTC(p[0],p[1]-1,p[2]+n));return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');}
+  function weekday(dateStr){const p=dateStr.split('-').map(Number);return ['周日','周一','周二','周三','周四','周五','周六'][new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay()];}
+  function prettyDate(dateStr){const p=dateStr.split('-').map(Number);return p[1]+'月'+p[2]+'日';}
+  async function getCounter(key){
+    const api=A.apiBase.replace(/\/$/,'');
+    const url=api+'/get/'+encodeURIComponent(A.namespace)+'/'+encodeURIComponent(key);
+    const res=await fetch(url,{method:'GET',mode:'cors',cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit'});
+    if(res.status===404)return 0;
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    const value=Number(data&&data.value);
+    if(!Number.isFinite(value)||value<0)throw new Error('bad counter');
+    return value;
+  }
+  function renderShell(){
+    app.innerHTML='<div class="topbar">'+brand+'<span class="private-pill">仅创建者可见</span></div><main class="shell"><section class="hero"><p class="eyebrow">PRIVATE INSIGHTS · 匿名统计</p><h1>刷题页访问统计</h1><p>从 '+A.startDate+' 开始记录页面打开次数。只计数，不记录任何个人身份信息。</p></section><section class="stats"><div class="stat"><span class="stat-label">累计打开次数</span><span class="stat-value" id="stat-total">—</span><span class="stat-note">统计开始至今</span></div><div class="stat"><span class="stat-label">今日打开次数</span><span class="stat-value" id="stat-today">—</span><span class="stat-note" id="today-label">—</span></div><div class="stat"><span class="stat-label">有访问的天数</span><span class="stat-value" id="stat-days">—</span><span class="stat-note">当天至少打开 1 次</span></div></section><section class="panel"><div class="panel-head"><div><h2>每日打开次数</h2><p class="panel-sub">下方显示最近 14 天，刷新本页即可查看最新数据。</p></div><button type="button" class="btn" id="refresh">'+REFRESH+'刷新数据</button><span class="updated" id="updated"></span></div><div id="daily"><div class="loading"><span class="spinner"></span>正在读取匿名计数…</div></div><div class="error" id="error"></div></section><footer class="foot"><div class="foot-row">'+INFO+'<span><b>口径说明：</b>页面每成功加载一次计 1 次，刷新或重复打开也会计入；不记录姓名、账号、IP 或设备标识，也不做访客身份合并。若浏览器、广告拦截器或网络阻止计数请求，可能出现漏计。此前未接入统计的访问无法补录。</span></div></footer></main>';
+  }
+  let loading=false;
+  async function loadStats(){
+    if(loading)return; loading=true; const err=document.getElementById('error'); err.classList.remove('is-show'); document.getElementById('updated').textContent='';
+    try{
+      const today=chinaDate();
+      const total=await getCounter(A.totalKey);
+      const dates=[]; let cur=A.startDate;
+      if(cur>today)cur=today;
+      while(cur<=today){dates.push(cur); if(dates.length>=60)break; cur=addDay(cur,1);}
+      const showDates=dates.slice(-14); const days=[];
+      for(const d of showDates){days.push({date:d,count:await getCounter(A.dailyPrefix+d)});}
+      document.getElementById('stat-total').innerHTML=total.toLocaleString('zh-CN')+'<small>次</small>';
+      const todayRec=days[days.length-1]||{date:today,count:0};
+      document.getElementById('stat-today').innerHTML=Number(todayRec.count).toLocaleString('zh-CN')+'<small>次</small>';
+      document.getElementById('today-label').textContent=prettyDate(today)+' · '+weekday(today);
+      const active=days.filter(function(x){return x.count>0;}).length;
+      document.getElementById('stat-days').innerHTML=active+'<small>天</small>';
+      const max=Math.max(1,...days.map(function(x){return x.count;}));
+      if(days.every(function(x){return x.count===0;})){
+        document.getElementById('daily').innerHTML='<div class="empty"><strong>暂时还没有访问记录</strong>把公开链接发给别人，打开后这里就会出现次数。</div>';
+      }else{
+        const rows=days.slice().reverse().map(function(x){
+          const pct=x.count?Math.max(3,Math.round(x.count/max*100)):0;
+          const tag=x.date===today?' · 今天':'';
+          return '<div class="day-row '+(x.count===0?'is-zero':'')+'"><div class="day-date"><b>'+prettyDate(x.date)+'</b><span>'+weekday(x.date)+tag+'</span></div><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%"></div></div><div class="day-count"><b>'+x.count.toLocaleString('zh-CN')+'</b><span>次</span></div></div>';
+        }).join('');
+        document.getElementById('daily').innerHTML=rows;
+      }
+      document.getElementById('updated').textContent='更新于 '+new Date().toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    }catch(e){
+      err.textContent='暂时读不到统计数据，请检查网络后再点一次刷新。'; err.classList.add('is-show');
+      if(document.getElementById('stat-total').textContent==='—')document.getElementById('daily').innerHTML='<div class="empty">统计服务暂时不可用。</div>';
+    }finally{loading=false;}
+  }
+  async function init(){
+    let token=''; try{token=new URLSearchParams(location.search).get('admin')||'';}catch(e){}
+    let verified=(location.protocol==='file:');
+    if(!verified){
+      if(!token){try{token=sessionStorage.getItem('cellrecall-stats-admin')||'';}catch(e){}}
+      if(token){
+        try{verified=(await sha256Hex(token)===A.adminTokenHash);}catch(e){verified=false;}
+        if(verified){
+          try{sessionStorage.setItem('cellrecall-stats-admin',token);}catch(e){}
+          try{if(new URLSearchParams(location.search).has('admin'))history.replaceState(null,'',location.pathname);}catch(e){}
+        }
+      }
+    }
+    if(!verified){showDenied();return;}
+    renderShell(); document.getElementById('refresh').addEventListener('click',loadStats); await loadStats();
+  }
+  init();
+})();
+</script>
+</body>
+</html>

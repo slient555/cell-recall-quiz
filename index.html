@@ -1290,5 +1290,22 @@ button:disabled { cursor: not-allowed; }
 })();
 
 </script>
+<!-- cellrecall-anon-analytics -->
+<script>
+(function(){
+  try {
+    var A = {"apiBase":"https://abacus.jasoncameron.dev","namespace":"cellrecall-analytics-39479c07b6c404","totalKey":"opens-total","dailyPrefix":"opens-","startDate":"2026-12-26","adminTokenHash":"267ea2c3859bed4eff912712da838828d1dede5af9f9efd6b2720d3fd0467d38"};
+    var parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());
+    var get = function(t){ for (var i=0;i<parts.length;i++) if (parts[i].type===t) return parts[i].value; return ''; };
+    var day = get('year') + '-' + get('month') + '-' + get('day');
+    var base = A.apiBase.replace(/\/$/, '') + '/hit/' + encodeURIComponent(A.namespace) + '/';
+    var ping = function(key){
+      try { fetch(base + encodeURIComponent(key), {method:'GET', mode:'cors', cache:'no-store', referrerPolicy:'no-referrer', credentials:'omit', keepalive:true}).catch(function(){}); } catch(e){}
+    };
+    ping(A.totalKey);
+    ping(A.dailyPrefix + day);
+  } catch(e) {}
+})();
+</script>
 </body>
 </html>
